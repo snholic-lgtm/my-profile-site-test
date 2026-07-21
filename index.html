@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김민재 - 개발자 포트폴리오</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-black text-white flex">
+    <!-- Sidebar -->
+    <aside class="hidden lg:flex w-64 bg-neutral-950 border-r border-neutral-800 flex-col p-6 min-h-screen sticky top-0">
+        <!-- Logo -->
+        <div class="mb-12">
+            <div class="text-2xl font-bold text-indigo-400 mb-1">KIM</div>
+            <p class="text-sm text-neutral-400">Developer</p>
+        </div>
+
+        <!-- Profile Section -->
+        <div class="mb-12 pb-8 border-b border-neutral-800">
+            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-indigo-600 to-indigo-800 flex items-center justify-center text-2xl mb-4">
+                ⚽
+            </div>
+            <h3 class="font-semibold text-white mb-1">김민재</h3>
+            <p class="text-xs text-neutral-400">웹 개발자</p>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="space-y-2 mb-12">
+            <a href="#about" class="flex items-center gap-3 px-4 py-3 rounded-lg text-neutral-300 hover:bg-neutral-900 hover:text-indigo-400 transition group">
+                <span class="text-lg">👤</span>
+                <span class="text-sm font-medium">About</span>
+            </a>
+            <a href="#skills" class="flex items-center gap-3 px-4 py-3 rounded-lg text-neutral-300 hover:bg-neutral-900 hover:text-indigo-400 transition group">
+                <span class="text-lg">🛠️</span>
+                <span class="text-sm font-medium">Skills</span>
+            </a>
+            <a href="#projects" class="flex items-center gap-3 px-4 py-3 rounded-lg text-neutral-300 hover:bg-neutral-900 hover:text-indigo-400 transition group">
+                <span class="text-lg">📁</span>
+                <span class="text-sm font-medium">Projects</span>
+            </a>
+            <a href="#contact" class="flex items-center gap-3 px-4 py-3 rounded-lg text-neutral-300 hover:bg-neutral-900 hover:text-indigo-400 transition group">
+                <span class="text-lg">📧</span>
+                <span class="text-sm font-medium">Contact</span>
+            </a>
+        </nav>
+
+        <!-- Social Links -->
+        <div class="mt-auto pt-8 border-t border-neutral-800">
+            <p class="text-xs text-neutral-500 mb-4 uppercase font-semibold">Follow Me</p>
+            <div class="space-y-3">
+                <a href="#" class="flex items-center gap-3 px-4 py-2 rounded-lg text-neutral-400 hover:text-indigo-400 hover:bg-neutral-900 transition text-sm">
+                    <span>💼</span>
+                    <span>LinkedIn</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 px-4 py-2 rounded-lg text-neutral-400 hover:text-indigo-400 hover:bg-neutral-900 transition text-sm">
+                    <span>🔗</span>
+                    <span>GitHub</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 px-4 py-2 rounded-lg text-neutral-400 hover:text-indigo-400 hover:bg-neutral-900 transition text-sm">
+                    <span>🌐</span>
+                    <span>Website</span>
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+    <!-- Header (Mobile) -->
+    <header class="lg:hidden sticky top-0 z-50 bg-black/80 backdrop-blur border-b border-neutral-800">
+        <nav class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="text-xl font-bold text-indigo-400">KIM</div>
+            <button id="mobile-menu-btn" class="md:hidden text-indigo-400">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-black border-b border-neutral-800">
+        <ul class="flex flex-col gap-4 p-4 text-sm">
+            <li><a href="#about" class="hover:text-indigo-400 transition">About</a></li>
+            <li><a href="#skills" class="hover:text-indigo-400 transition">Skills</a></li>
+            <li><a href="#projects" class="hover:text-indigo-400 transition">Projects</a></li>
+            <li><a href="#contact" class="hover:text-indigo-400 transition">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen bg-gradient-to-b from-neutral-900 to-black flex items-center justify-center px-4 py-20">
+        <div class="max-w-4xl mx-auto text-center">
+            <!-- Profile Avatar -->
+            <div class="mb-8 flex justify-center">
+                <div class="avatar-placeholder w-32 h-32 md:w-40 md:h-40 rounded-full flex items-center justify-center text-4xl md:text-5xl font-bold">
+                    ⚽
+                </div>
+            </div>
+
+            <h1 class="text-4xl md:text-6xl font-bold mb-4 reveal">김민재</h1>
+            <p class="text-xl md:text-2xl text-indigo-400 mb-6 reveal">Developer</p>
+            <p class="text-lg md:text-xl text-neutral-300 mb-8 max-w-2xl mx-auto leading-relaxed reveal">
+                축구와 개발을 같이 합니다. 새로운 기술에 항상 열려있고,
+                <br>사용자 경험을 생각하는 개발자입니다.
+            </p>
+            <div class="flex gap-4 justify-center reveal">
+                <a href="#projects" class="bg-indigo-500 hover:bg-indigo-600 px-8 py-3 rounded-lg font-semibold transition">
+                    프로젝트 보기
+                </a>
+                <a href="#contact" class="border border-indigo-400 text-indigo-400 hover:bg-indigo-400 hover:text-black px-8 py-3 rounded-lg font-semibold transition">
+                    연락하기
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4 lg:px-8 bg-black border-t border-neutral-800">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold mb-8 text-indigo-400 reveal">About Me</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="reveal">
+                    <h3 class="text-xl font-semibold mb-4">소개</h3>
+                    <p class="text-neutral-300 leading-relaxed">
+                        저는 웹 개발에 열정을 가지고 있는 개발자입니다.
+                        기술을 배우는 것만큼 축구장에서 뛰노는 것도 좋아합니다.
+                        두 활동 모두 팀워크와 지속적인 성장을 요구하기 때문입니다.
+                    </p>
+                </div>
+                <div class="reveal">
+                    <h3 class="text-xl font-semibold mb-4">관심사</h3>
+                    <ul class="text-neutral-300 space-y-2">
+                        <li>🔧 웹 개발 및 프론트엔드 기술</li>
+                        <li>⚽ 축구와 스포츠</li>
+                        <li>📚 새로운 기술 학습</li>
+                        <li>🤝 팀 협업</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 px-4 lg:px-8 bg-neutral-950 border-t border-neutral-800">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-indigo-400 reveal">Skills</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- HTML -->
+                <div class="skill-card reveal bg-neutral-900 p-6 rounded-lg border border-neutral-800 hover:border-indigo-400 transition">
+                    <div class="flex items-center gap-4 mb-3">
+                        <span class="text-3xl">📝</span>
+                        <h3 class="text-xl font-semibold">HTML</h3>
+                    </div>
+                    <p class="text-neutral-400 text-sm">
+                        시맨틱 마크업과 접근성을 고려한 HTML 구조화
+                    </p>
+                </div>
+
+                <!-- CSS -->
+                <div class="skill-card reveal bg-neutral-900 p-6 rounded-lg border border-neutral-800 hover:border-indigo-400 transition">
+                    <div class="flex items-center gap-4 mb-3">
+                        <span class="text-3xl">🎨</span>
+                        <h3 class="text-xl font-semibold">CSS</h3>
+                    </div>
+                    <p class="text-neutral-400 text-sm">
+                        반응형 디자인과 애니메이션을 통한 모던한 UI 구현
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 px-4 lg:px-8 bg-black border-t border-neutral-800">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-indigo-400 reveal">Projects</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Project 1 -->
+                <div class="project-card reveal bg-neutral-900 rounded-lg overflow-hidden border border-neutral-800 hover:border-indigo-400 transition hover:shadow-lg hover:shadow-indigo-500/20">
+                    <svg class="w-full h-40 object-cover" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#2D2E4A;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#1a1b2e;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <rect width="800" height="400" fill="url(#grad1)"/>
+                        <!-- Title -->
+                        <text x="50" y="50" font-family="Arial" font-size="22" font-weight="bold" fill="#E0E7FF">포트폴리오 사이트</text>
+                        <!-- Skill Circles -->
+                        <circle cx="150" cy="120" r="35" fill="none" stroke="#6366F1" stroke-width="2" opacity="0.6"/>
+                        <text x="150" y="128" font-family="Arial" font-size="28" font-weight="bold" fill="#818CF8" text-anchor="middle">95%</text>
+                        <text x="150" y="175" font-family="Arial" font-size="12" fill="#9CA3AF" text-anchor="middle">Design</text>
+
+                        <circle cx="280" cy="120" r="35" fill="none" stroke="#6366F1" stroke-width="2" opacity="0.6"/>
+                        <text x="280" y="128" font-family="Arial" font-size="28" font-weight="bold" fill="#818CF8" text-anchor="middle">90%</text>
+                        <text x="280" y="175" font-family="Arial" font-size="12" fill="#9CA3AF" text-anchor="middle">HTML/CSS</text>
+
+                        <circle cx="410" cy="120" r="35" fill="none" stroke="#6366F1" stroke-width="2" opacity="0.6"/>
+                        <text x="410" y="128" font-family="Arial" font-size="28" font-weight="bold" fill="#818CF8" text-anchor="middle">85%</text>
+                        <text x="410" y="175" font-family="Arial" font-size="12" fill="#9CA3AF" text-anchor="middle">React</text>
+
+                        <!-- Skill Bars -->
+                        <g>
+                            <rect x="50" y="220" width="280" height="8" rx="4" fill="#374151"/>
+                            <rect x="50" y="220" width="266" height="8" rx="4" fill="#6366F1"/>
+                            <text x="50" y="250" font-family="Arial" font-size="12" fill="#E0E7FF">Responsive Design</text>
+                            <text x="340" y="250" font-family="Arial" font-size="12" font-weight="bold" fill="#818CF8" text-anchor="end">95%</text>
+                        </g>
+
+                        <g>
+                            <rect x="50" y="280" width="280" height="8" rx="4" fill="#374151"/>
+                            <rect x="50" y="280" width="252" height="8" rx="4" fill="#6366F1"/>
+                            <text x="50" y="310" font-family="Arial" font-size="12" fill="#E0E7FF">Animation</text>
+                            <text x="340" y="310" font-family="Arial" font-size="12" font-weight="bold" fill="#818CF8" text-anchor="end">90%</text>
+                        </g>
+
+                        <!-- Icon -->
+                        <text x="550" y="120" font-family="Arial" font-size="60">🌐</text>
+                    </svg>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold mb-2">포트폴리오 사이트</h3>
+                        <p class="text-neutral-400 text-sm mb-4">
+                            개인 포트폴리오 웹사이트. HTML, CSS, JavaScript로 반응형 디자인 구현
+                        </p>
+                        <div class="flex gap-2 flex-wrap mb-4">
+                            <span class="text-xs bg-indigo-900 text-indigo-300 px-2 py-1 rounded">HTML</span>
+                            <span class="text-xs bg-indigo-900 text-indigo-300 px-2 py-1 rounded">CSS</span>
+                            <span class="text-xs bg-indigo-900 text-indigo-300 px-2 py-1 rounded">JS</span>
+                        </div>
+                        <a href="#" class="text-indigo-400 hover:text-indigo-300 text-sm font-semibold">자세히 보기 →</a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card reveal bg-neutral-900 rounded-lg overflow-hidden border border-neutral-800 hover:border-indigo-400 transition hover:shadow-lg hover:shadow-indigo-500/20">
+                    <svg class="w-full h-40 object-cover" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#2D2E4A;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#1a1b2e;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <rect width="800" height="400" fill="url(#grad2)"/>
+                        <!-- Title -->
+                        <text x="50" y="50" font-family="Arial" font-size="22" font-weight="bold" fill="#E0E7FF">할 일 관리 앱</text>
+                        <!-- Tools/Skills -->
+                        <g>
+                            <rect x="50" y="90" width="130" height="60" rx="8" fill="#1E293B" stroke="#10B981" stroke-width="1"/>
+                            <text x="115" y="112" font-family="Arial" font-size="32" text-anchor="middle">📋</text>
+                            <text x="115" y="145" font-family="Arial" font-size="11" fill="#10B981" text-anchor="middle" font-weight="bold">Task Manager</text>
+                        </g>
+
+                        <g>
+                            <rect x="200" y="90" width="130" height="60" rx="8" fill="#1E293B" stroke="#10B981" stroke-width="1"/>
+                            <text x="265" y="112" font-family="Arial" font-size="32" text-anchor="middle">💾</text>
+                            <text x="265" y="145" font-family="Arial" font-size="11" fill="#10B981" text-anchor="middle" font-weight="bold">Local Storage</text>
+                        </g>
+
+                        <g>
+                            <rect x="350" y="90" width="130" height="60" rx="8" fill="#1E293B" stroke="#10B981" stroke-width="1"/>
+                            <text x="415" y="112" font-family="Arial" font-size="32" text-anchor="middle">✅</text>
+                            <text x="415" y="145" font-family="Arial" font-size="11" fill="#10B981" text-anchor="middle" font-weight="bold">Responsive</text>
+                        </g>
+
+                        <!-- Progress bars for features -->
+                        <g>
+                            <rect x="50" y="200" width="280" height="6" rx="3" fill="#374151"/>
+                            <rect x="50" y="200" width="266" height="6" rx="3" fill="#10B981"/>
+                            <text x="50" y="225" font-family="Arial" font-size="11" fill="#9CA3AF">기능 완성도</text>
+                            <text x="330" y="225" font-family="Arial" font-size="11" font-weight="bold" fill="#10B981">95%</text>
+                        </g>
+
+                        <g>
+                            <rect x="50" y="270" width="280" height="6" rx="3" fill="#374151"/>
+                            <rect x="50" y="270" width="252" height="6" rx="3" fill="#10B981"/>
+                            <text x="50" y="295" font-family="Arial" font-size="11" fill="#9CA3AF">사용성</text>
+                            <text x="330" y="295" font-family="Arial" font-size="11" font-weight="bold" fill="#10B981">90%</text>
+                        </g>
+
+                        <!-- Icon -->
+                        <text x="550" y="120" font-family="Arial" font-size="60">🎯</text>
+                    </svg>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold mb-2">할 일 관리 앱</h3>
+                        <p class="text-neutral-400 text-sm mb-4">
+                            로컬 스토리지를 활용한 할 일 관리 애플리케이션
+                        </p>
+                        <div class="flex gap-2 flex-wrap mb-4">
+                            <span class="text-xs bg-green-900 text-green-300 px-2 py-1 rounded">HTML</span>
+                            <span class="text-xs bg-green-900 text-green-300 px-2 py-1 rounded">CSS</span>
+                            <span class="text-xs bg-green-900 text-green-300 px-2 py-1 rounded">JS</span>
+                        </div>
+                        <a href="#" class="text-indigo-400 hover:text-indigo-300 text-sm font-semibold">자세히 보기 →</a>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card reveal bg-neutral-900 rounded-lg overflow-hidden border border-neutral-800 hover:border-indigo-400 transition hover:shadow-lg hover:shadow-indigo-500/20">
+                    <svg class="w-full h-40 object-cover" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#2D2E4A;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#1a1b2e;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <rect width="800" height="400" fill="url(#grad3)"/>
+                        <!-- Title -->
+                        <text x="50" y="50" font-family="Arial" font-size="22" font-weight="bold" fill="#E0E7FF">날씨 앱</text>
+
+                        <!-- Weather Cards -->
+                        <g>
+                            <rect x="50" y="85" width="85" height="90" rx="8" fill="#1E293B" stroke="#8B5CF6" stroke-width="1"/>
+                            <text x="92" y="120" font-family="Arial" font-size="32" text-anchor="middle">☀️</text>
+                            <text x="92" y="155" font-family="Arial" font-size="12" fill="#8B5CF6" text-anchor="middle" font-weight="bold">25°C</text>
+                        </g>
+
+                        <g>
+                            <rect x="150" y="85" width="85" height="90" rx="8" fill="#1E293B" stroke="#8B5CF6" stroke-width="1"/>
+                            <text x="192" y="120" font-family="Arial" font-size="32" text-anchor="middle">⛅</text>
+                            <text x="192" y="155" font-family="Arial" font-size="12" fill="#8B5CF6" text-anchor="middle" font-weight="bold">22°C</text>
+                        </g>
+
+                        <g>
+                            <rect x="250" y="85" width="85" height="90" rx="8" fill="#1E293B" stroke="#8B5CF6" stroke-width="1"/>
+                            <text x="292" y="120" font-family="Arial" font-size="32" text-anchor="middle">🌧️</text>
+                            <text x="292" y="155" font-family="Arial" font-size="12" fill="#8B5CF6" text-anchor="middle" font-weight="bold">18°C</text>
+                        </g>
+
+                        <!-- Performance Metrics -->
+                        <g>
+                            <rect x="50" y="210" width="280" height="6" rx="3" fill="#374151"/>
+                            <rect x="50" y="210" width="252" height="6" rx="3" fill="#8B5CF6"/>
+                            <text x="50" y="235" font-family="Arial" font-size="11" fill="#9CA3AF">API 연동</text>
+                            <text x="330" y="235" font-family="Arial" font-size="11" font-weight="bold" fill="#8B5CF6">90%</text>
+                        </g>
+
+                        <g>
+                            <rect x="50" y="280" width="280" height="6" rx="3" fill="#374151"/>
+                            <rect x="50" y="280" width="266" height="6" rx="3" fill="#8B5CF6"/>
+                            <text x="50" y="305" font-family="Arial" font-size="11" fill="#9CA3AF">정확성</text>
+                            <text x="330" y="305" font-family="Arial" font-size="11" font-weight="bold" fill="#8B5CF6">95%</text>
+                        </g>
+
+                        <!-- Icon -->
+                        <text x="550" y="120" font-family="Arial" font-size="60">🌤️</text>
+                    </svg>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold mb-2">날씨 앱</h3>
+                        <p class="text-neutral-400 text-sm mb-4">
+                            API를 활용한 실시간 날씨 정보 조회 애플리케이션
+                        </p>
+                        <div class="flex gap-2 flex-wrap mb-4">
+                            <span class="text-xs bg-purple-900 text-purple-300 px-2 py-1 rounded">HTML</span>
+                            <span class="text-xs bg-purple-900 text-purple-300 px-2 py-1 rounded">CSS</span>
+                            <span class="text-xs bg-purple-900 text-purple-300 px-2 py-1 rounded">API</span>
+                        </div>
+                        <a href="#" class="text-indigo-400 hover:text-indigo-300 text-sm font-semibold">자세히 보기 →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4 lg:px-8 bg-neutral-950 border-t border-neutral-800">
+        <div class="max-w-5xl mx-auto text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-indigo-400 reveal">Get In Touch</h2>
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                <!-- Email -->
+                <div class="reveal">
+                    <a href="mailto:a@ms.com" class="inline-flex flex-col items-center gap-3 p-6 bg-neutral-900 rounded-lg border border-neutral-800 hover:border-indigo-400 hover:shadow-lg hover:shadow-indigo-500/20 transition w-full">
+                        <span class="text-3xl">📧</span>
+                        <div>
+                            <p class="text-neutral-400 text-sm mb-1">Email</p>
+                            <p class="font-semibold text-indigo-400">a@ms.com</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Phone -->
+                <div class="reveal">
+                    <a href="tel:010-0000-4567" class="inline-flex flex-col items-center gap-3 p-6 bg-neutral-900 rounded-lg border border-neutral-800 hover:border-indigo-400 hover:shadow-lg hover:shadow-indigo-500/20 transition w-full">
+                        <span class="text-3xl">📱</span>
+                        <div>
+                            <p class="text-neutral-400 text-sm mb-1">Phone</p>
+                            <p class="font-semibold text-indigo-400">010-0000-4567</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <p class="text-neutral-400">
+                언제든 연락을 기다리고 있습니다! 😊
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-neutral-800 bg-black py-8 px-4 lg:px-8">
+        <div class="max-w-5xl mx-auto text-center text-neutral-500 text-sm">
+            <p>© <span id="year"></span> 김민재. All rights reserved.</p>
+        </div>
+    </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

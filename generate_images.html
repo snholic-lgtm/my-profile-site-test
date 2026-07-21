@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>Generate Project Images</title>
+</head>
+<body>
+    <h1>프로젝트 이미지 생성 중...</h1>
+    <p>아래 이미지를 우클릭 → 다른 이름으로 저장하여 images 폴더에 저장하세요.</p>
+
+    <h2>1. Portfolio Site</h2>
+    <canvas id="canvas1" width="800" height="400"></canvas>
+    <button onclick="downloadCanvas('canvas1', 'portfolio.png')">포트폴리오 저장</button>
+
+    <h2>2. Todo App</h2>
+    <canvas id="canvas2" width="800" height="400"></canvas>
+    <button onclick="downloadCanvas('canvas2', 'todo.png')">할 일 앱 저장</button>
+
+    <h2>3. Weather App</h2>
+    <canvas id="canvas3" width="800" height="400"></canvas>
+    <button onclick="downloadCanvas('canvas3', 'weather.png')">날씨 앱 저장</button>
+
+    <script>
+        function drawGradient(ctx, x, y, width, height, color1, color2) {
+            const gradient = ctx.createLinearGradient(x, y, x + width, y + height);
+            gradient.addColorStop(0, color1);
+            gradient.addColorStop(1, color2);
+            ctx.fillStyle = gradient;
+            ctx.fillRect(x, y, width, height);
+        }
+
+        // Portfolio Site
+        function drawPortfolio() {
+            const canvas = document.getElementById('canvas1');
+            const ctx = canvas.getContext('2d');
+
+            // Background gradient
+            drawGradient(ctx, 0, 0, 800, 400, '#4F46E5', '#312E81');
+
+            // Browser window
+            ctx.strokeStyle = '#4B5563';
+            ctx.lineWidth = 2;
+            ctx.fillStyle = '#1F2937';
+            roundRect(ctx, 50, 30, 700, 340, 10);
+            ctx.fill();
+            ctx.stroke();
+
+            // Browser header
+            ctx.fillStyle = '#111827';
+            roundRect(ctx, 50, 30, 700, 50, [10, 10, 0, 0]);
+            ctx.fill();
+
+            // Browser controls
+            ctx.fillStyle = '#EF4444';
+            ctx.beginPath();
+            ctx.arc(80, 55, 6, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#FBBF24';
+            ctx.beginPath();
+            ctx.arc(110, 55, 6, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#34D399';
+            ctx.beginPath();
+            ctx.arc(140, 55, 6, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Text
+            ctx.font = 'bold 48px Arial';
+            ctx.fillStyle = '#E0E7FF';
+            ctx.fillText('Kim Min-Jae', 100, 130);
+
+            ctx.font = '24px Arial';
+            ctx.fillStyle = '#818CF8';
+            ctx.fillText('Developer & Designer', 100, 165);
+
+            // Button
+            ctx.fillStyle = '#818CF8';
+            ctx.fillRect(100, 200, 150, 45);
+
+            ctx.font = 'bold 16px Arial';
+            ctx.fillStyle = 'white';
+            ctx.textAlign = 'center';
+            ctx.fillText('View Projects', 175, 230);
+            ctx.textAlign = 'left';
+        }
+
+        // Todo App
+        function drawTodo() {
+            const canvas = document.getElementById('canvas2');
+            const ctx = canvas.getContext('2d');
+
+            // Background gradient
+            drawGradient(ctx, 0, 0, 800, 400, '#10B981', '#065F46');
+
+            // App window
+            ctx.strokeStyle = '#10B981';
+            ctx.lineWidth = 2;
+            ctx.fillStyle = '#1F2937';
+            roundRect(ctx, 80, 40, 640, 320, 15);
+            ctx.fill();
+            ctx.stroke();
+
+            // Header
+            ctx.fillStyle = '#0F172A';
+            roundRect(ctx, 80, 40, 640, 60, [15, 15, 0, 0]);
+            ctx.fill();
+
+            ctx.font = 'bold 32px Arial';
+            ctx.fillStyle = '#10B981';
+            ctx.textAlign = 'center';
+            ctx.fillText('My Tasks', 400, 80);
+            ctx.textAlign = 'left';
+
+            // Input box
+            ctx.strokeStyle = '#10B981';
+            ctx.lineWidth = 2;
+            ctx.fillStyle = '#374151';
+            ctx.fillRect(120, 120, 560, 45);
+            ctx.strokeRect(120, 120, 560, 45);
+
+            ctx.font = '16px Arial';
+            ctx.fillStyle = '#9CA3AF';
+            ctx.fillText('Add a new task...', 140, 152);
+
+            // Tasks
+            const tasks = [
+                { text: 'Complete project documentation', completed: true },
+                { text: 'Review code changes', completed: true },
+                { text: 'Deploy to production', completed: false }
+            ];
+
+            tasks.forEach((task, idx) => {
+                const y = 185 + idx * 60;
+                ctx.fillStyle = '#1E293B';
+                ctx.fillRect(120, y, 560, 45);
+
+                // Checkbox
+                ctx.strokeStyle = '#10B981';
+                ctx.lineWidth = 2;
+                ctx.fillStyle = task.completed ? '#10B981' : '#1E293B';
+                ctx.fillRect(135, y + 20, 18, 18);
+                ctx.strokeRect(135, y + 20, 18, 18);
+
+                if (task.completed) {
+                    ctx.strokeStyle = '#1E293B';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.moveTo(142, 271);
+                    ctx.lineTo(148, 277);
+                    ctx.moveTo(148, 271);
+                    ctx.lineTo(156, 263);
+                    ctx.stroke();
+                }
+
+                ctx.font = '14px Arial';
+                ctx.fillStyle = task.completed ? '#6B7280' : '#E5E7EB';
+                ctx.fillText(task.text, 170, y + 37);
+            });
+        }
+
+        // Weather App
+        function drawWeather() {
+            const canvas = document.getElementById('canvas3');
+            const ctx = canvas.getContext('2d');
+
+            // Background gradient
+            drawGradient(ctx, 0, 0, 800, 400, '#A855F7', '#581C87');
+
+            // App window
+            ctx.strokeStyle = '#A855F7';
+            ctx.lineWidth = 2;
+            ctx.fillStyle = '#1F2937';
+            roundRect(ctx, 80, 30, 640, 340, 20);
+            ctx.fill();
+            ctx.stroke();
+
+            // Header
+            ctx.font = 'bold 28px Arial';
+            ctx.fillStyle = '#A855F7';
+            ctx.textAlign = 'center';
+            ctx.fillText('Weather App', 400, 75);
+
+            // Current weather box
+            ctx.strokeStyle = '#A855F7';
+            ctx.lineWidth = 2;
+            ctx.fillStyle = '#0F172A';
+            ctx.fillRect(120, 100, 560, 120);
+            ctx.strokeRect(120, 100, 560, 120);
+
+            ctx.font = 'bold 72px Arial';
+            ctx.fillStyle = '#FCD34D';
+            ctx.textAlign = 'center';
+            ctx.fillText('24°C', 400, 160);
+
+            ctx.font = '18px Arial';
+            ctx.fillStyle = '#E5E7EB';
+            ctx.fillText('Partly Cloudy', 400, 200);
+
+            // Forecast cards
+            const forecasts = [
+                { day: 'Monday', temp: '22°C', condition: 'Sunny', color: '#FCD34D' },
+                { day: 'Tuesday', temp: '18°C', condition: 'Rainy', color: '#60A5FA' },
+                { day: 'Wednesday', temp: '25°C', condition: 'Cloudy', color: '#FCD34D' }
+            ];
+
+            forecasts.forEach((f, idx) => {
+                const x = 120 + idx * 200;
+                ctx.strokeStyle = '#A855F7';
+                ctx.lineWidth = 1;
+                ctx.fillStyle = '#0F172A';
+                ctx.fillRect(x, 240, 160, 100);
+                ctx.strokeRect(x, 240, 160, 100);
+
+                ctx.font = 'bold 14px Arial';
+                ctx.fillStyle = '#A855F7';
+                ctx.textAlign = 'center';
+                ctx.fillText(f.day, x + 80, 270);
+
+                ctx.font = 'bold 24px Arial';
+                ctx.fillStyle = f.color;
+                ctx.fillText(f.temp, x + 80, 295);
+
+                ctx.font = '12px Arial';
+                ctx.fillStyle = '#9CA3AF';
+                ctx.fillText(f.condition, x + 80, 320);
+            });
+
+            ctx.textAlign = 'left';
+        }
+
+        function roundRect(ctx, x, y, width, height, radius) {
+            if (typeof radius === 'undefined') {
+                radius = 5;
+            }
+            if (typeof radius === 'number') {
+                radius = { tl: radius, tr: radius, br: radius, bl: radius };
+            } else {
+                const defaultRadius = { tl: 0, tr: 0, br: 0, bl: 0 };
+                for (const side in defaultRadius) {
+                    radius[side] = radius[side] || defaultRadius[side];
+                }
+            }
+            ctx.beginPath();
+            ctx.moveTo(x + radius.tl, y);
+            ctx.lineTo(x + width - radius.tr, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius.tr);
+            ctx.lineTo(x + width, y + height - radius.br);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius.br, y + height);
+            ctx.lineTo(x + radius.bl, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius.bl);
+            ctx.lineTo(x, y + radius.tl);
+            ctx.quadraticCurveTo(x, y, x + radius.tl, y);
+            ctx.closePath();
+        }
+
+        function downloadCanvas(canvasId, filename) {
+            const canvas = document.getElementById(canvasId);
+            const link = document.createElement('a');
+            link.href = canvas.toDataURL('image/png');
+            link.download = filename;
+            link.click();
+        }
+
+        // Draw all on load
+        window.onload = function() {
+            drawPortfolio();
+            drawTodo();
+            drawWeather();
+        };
+    </script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        canvas {
+            border: 1px solid #ccc;
+            margin: 10px 0;
+            background: white;
+            display: block;
+        }
+        button {
+            padding: 10px 20px;
+            background: #4F46E5;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #3b38a8;
+        }
+    </style>
+</body>
+</html>
